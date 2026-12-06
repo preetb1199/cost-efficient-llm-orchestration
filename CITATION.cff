@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Cost-Efficient LLM Orchestration: Reproducible Numerical Framework"
-message: "If you use this independently reconstructed computational framework, please cite both the underlying arXiv preprint and this software repository."
+message: "If you use this independently reconstructed computational framework, please cite both the underlying arXiv preprint and this software repository. Note: MIT licensing applies exclusively to the reconstructed software; see NOTICE for rights governing collaborative datasets and original preprint figures."
 type: software
 authors:
   - family-names: Baxi

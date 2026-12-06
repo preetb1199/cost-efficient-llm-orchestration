@@ -194,6 +194,8 @@ cost-efficient-llm-orchestration/
 ├── .github/workflows/ci.yml   # Automated 20-test GitHub Actions CI
 ├── CHANGELOG.md               # Release history (v1.0.0, v1.1.0, documentation polish)
 ├── CITATION.cff               # Machine-readable software & preprint citation metadata
+├── LICENSE                    # MIT License (scoped strictly to reconstructed software)
+├── NOTICE                     # Scope boundary separating MIT software from collaborative data/figures
 ├── configs/                   # YAML experiment configs (Fig 4a, Fig 4b, synthetic example)
 ├── data/
 │   ├── recovered/             # Preserved original spreadsheets, CSVs, & vector-PDF curve JSON
@@ -216,11 +218,13 @@ cost-efficient-llm-orchestration/
 
 ---
 
-## Attribution, Transparency & Citation
+## Attribution, Transparency & Licensing
 
-- **Collaborative Attribution (Underlying Preprint):** Theoretical formulation, Bayesian sequential asymptotic proofs (Theorems 1–4, Propositions 1–5, Lemmas 1 & A–D), and the manuscript `arXiv:2604.01086v3` (currently a **preprint under review at *Management Science***, not yet peer-reviewed) are collaborative work by **Guokai Li, Jiaxin Liang, Mo Liu, Yanzhe Lei, Stefanus Jasin, Fenghua Yang, and Preet Baxi**. Preet Baxi served as numerical study lead and authored the four empirical manuscript figures (`figures/original/Figure1_final_paper_ready_Pb.pdf`, `Figure3_final_paper_ready_PB.pdf`, `Figure4a_final_paper_PB.pdf`, `Figure4b_final_paper_PB.pdf`).
-- **Software Reconstruction Disclosure:** This Python/C99 package (`src/llm_orchestration/`, `tests/`, `experiments/`, `scripts/`) was engineered by Preet Baxi with AI-assisted clean-room software development as a transparent, independently verified reproducibility companion to the preprint and doctoral dissertation. No credentials, API keys, private host paths, or raw unpublished transcripts are stored in this repository.
-- **Packaging & Licensing:** Package metadata in [`pyproject.toml`](pyproject.toml) specifies the `MIT` license for the reconstructed codebase; the untouched original preprint figures in [`figures/original/`](figures/original/) and recovered collaborative summary tables in [`data/recovered/`](data/recovered/) remain the intellectual property of the seven preprint co-authors.
+- **Collaborative Attribution (Underlying Preprint):** Theoretical formulation, Bayesian sequential asymptotic proofs (Theorems 1–4, Propositions 1–5, Lemmas 1 & A–D), and the manuscript `arXiv:2604.01086v3` (currently a **preprint under review at *Management Science***, not yet peer-reviewed) are collaborative work by **Guokai Li, Jiaxin Liang, Mo Liu, Yanzhe Lei, Stefanus Jasin, Fenghua Yang, and Preet Baxi**. As co-author, Preet Baxi led the Bellman/Monte Carlo numerical study and produced the four empirical preprint figures bearing his initials (`figures/original/Figure1_final_paper_ready_Pb.pdf`, `Figure3_final_paper_ready_PB.pdf`, `Figure4a_final_paper_PB.pdf`, `Figure4b_final_paper_PB.pdf`); the schematic `figures/original/decision_state.png` and theoretical proofs were co-author-led.
+- **Software Reconstruction Disclosure:** This Python/C99 package (`src/llm_orchestration/`, `tests/`, `experiments/`, `scripts/`) was independently engineered by Preet Baxi with AI-assisted clean-room software development as a transparent reproducibility companion to the preprint and doctoral dissertation. No credentials, API keys, private host paths, or raw unpublished transcripts are stored in this repository.
+- **Software License vs. Collaborative Artifact Rights ([`LICENSE`](LICENSE) & [`NOTICE`](NOTICE)):**
+  - **Software (MIT License):** The root [`LICENSE`](LICENSE) file (`MIT`, matching [`pyproject.toml`](pyproject.toml) and [`CITATION.cff`](CITATION.cff)) applies **exclusively** to the independently reconstructed Python/C99 software, tests, experiment runners, synthetic example, and software documentation authored by Preet Baxi.
+  - **Collaborative Datasets & Original Preprint Figures (Excluded from MIT):** The recovered collaborative empirical tables in [`data/recovered/`](data/recovered/) (and derived exports in `data/processed/mu_math_18_llms.*`) and untouched original preprint figures in [`figures/original/`](figures/original/) are **not** relicensed under the MIT License; they remain the intellectual property of the seven preprint co-authors (and upstream benchmark creators) and require explicit co-author authorization for third-party redistribution. See [`NOTICE`](NOTICE) and [`docs/data_provenance.md`](docs/data_provenance.md) for full scope boundaries.
 
 ### Citation
 

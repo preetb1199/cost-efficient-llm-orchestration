@@ -1,0 +1,59 @@
+LICENSE SCOPE & COLLABORATIVE ARTIFACTS NOTICE
+================================================
+
+1. Software Covered by the MIT License (LICENSE)
+------------------------------------------------
+The MIT License in the root `LICENSE` file applies EXCLUSIVELY to the
+independently engineered, AI-assisted clean-room Python/C99 software,
+automated test suite, experiment runners, YAML configurations, and software
+documentation authored by Preet Baxi in:
+
+  - src/llm_orchestration/
+  - tests/
+  - experiments/
+  - scripts/
+  - configs/
+  - data/example/synthetic_3_llms.json
+  - .github/workflows/
+  - README.md, CHANGELOG.md, CITATION.cff, pyproject.toml, requirements.txt
+  - docs/ (software methodology, reconstruction, and reproduction documentation)
+
+This clean-room software was implemented from scratch using the mathematical
+specification in arXiv:2604.01086v3 and does not contain copied code from any
+collaborator's private repository.
+
+2. Collaborative & Third-Party Research Artifacts EXCLUDED from MIT Licensing
+-----------------------------------------------------------------------------
+The following collaborative research artifacts are included strictly for
+academic verification and reproducibility transparency and are NOT licensed or
+relicensed under the MIT License. Public visibility of this repository does
+not by itself grant permission to redistribute, adapt, or relicense these
+materials:
+
+  a) data/recovered/ and derived benchmark exports in data/processed/
+     (mu_math_18_model_10_repeat_summary_latency.xlsx, specialist-selection
+     Excel matrices, preserved Bellman CSV anchors, vector-PDF curve reference
+     JSON, and mu_math_18_llms.{json,csv}):
+     Remain the collaborative intellectual property of the seven co-authors of
+     Li, Liang, Liu, Lei, Jasin, Yang, and Baxi (2026), arXiv:2604.01086v3
+     (preprint under review at Management Science). Redistribution or
+     relicensing requires explicit authorization from the co-author team.
+
+  b) figures/original/
+     (Figure1_final_paper_ready_Pb.pdf, decision_state.png,
+     Figure3_final_paper_ready_PB.pdf, Figure4a_final_paper_PB.pdf,
+     Figure4b_final_paper_PB.pdf):
+     Untouched preprint figures from arXiv:2604.01086v3. All rights remain
+     with the preprint authors (including collaborator-authored schematic
+     decision_state.png) and any future publisher upon journal acceptance.
+
+  c) Upstream External Benchmarks Referenced in Preprint Artifacts:
+     The underlying mu-MATH evaluation benchmark (Chernyshev et al., 2025) and
+     Artificial Analysis Intelligence Index snapshots referenced in Figure 1
+     remain subject to their original creators' respective terms and licenses.
+
+3. Contact for Co-Author Data/Figure Permissions
+------------------------------------------------
+For permission to redistribute or reuse collaborative datasets or original
+preprint figures, contact Preet Baxi (preetb@umich.edu) and the corresponding
+co-authors of arXiv:2604.01086v3.

@@ -20,5 +20,10 @@ This repository enforces a strict provenance separation across four categories o
    - Generated entirely from scratch by executing `experiments/run_fig4a_varying_cw.py`, `experiments/run_fig4b_varying_rho.py`, `experiments/run_sensitivity_checks.py`, and `scripts/generate_figures.py` on `data/processed/mu_math_18_llms.json`.
 
 4. **Missing Original Raw Artifacts (Explicitly Disclosed):**
-   - Raw per-query OpenRouter JSON responses and per-query raw latency logs (10,840 individual timestamps per model) were not preserved in the archives. As disclosed in Appendix E.1 of the manuscript, the original numerical study itself reconstructed waiting times from the 10 repeat-level moments preserved in `mu_math_18_model_10_repeat_summary_latency.xlsx`, so no raw API re-collection is needed to reproduce Figures 3, 4(a), and 4(b).
+   - Raw per-query OpenRouter JSON responses and per-query raw latency logs (10,840 individual timestamps per model) were not preserved in the archives. As disclosed in Appendix E.1 of the preprint, the original numerical study itself reconstructed waiting times from the 10 repeat-level moments preserved in `mu_math_18_model_10_repeat_summary_latency.xlsx`, so no raw API re-collection is needed to reproduce Figures 3, 4(a), and 4(b).
    - The original Python scripts used to generate Figure 1 (`Figure1_final_paper_ready_Pb.pdf`, using external Artificial Analysis index data) and the schematic Figure 2 (`decision_state.png`) were not preserved; both original figures remain intact in `figures/original/`.
+
+## Licensing & Redistribution Boundary
+
+- The root [`LICENSE`](../LICENSE) (MIT License) applies **exclusively** to the independently engineered clean-room Python/C99 software, tests, scripts, and synthetic example dataset (`data/example/synthetic_3_llms.json`).
+- Collaborative datasets in `data/recovered/` (plus derived exports in `data/processed/mu_math_18_llms.*`) and untouched preprint figures in `figures/original/` are **excluded from the MIT License** and remain the intellectual property of the seven co-authors of `arXiv:2604.01086v3` (and upstream creators of $\mu$-MATH / Artificial Analysis). See [`NOTICE`](../NOTICE) for complete rights boundaries.
