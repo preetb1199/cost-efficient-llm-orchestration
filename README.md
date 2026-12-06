@@ -50,7 +50,7 @@ flowchart TD
 The recovered benchmark characterizes **18 OpenRouter-callable LLMs** across `1,084` labeled university-level mathematical verification tasks repeated `10` times (`195,120` total API evaluations, `0` invalid outputs; full table in [`data/processed/mu_math_18_llms_summary.csv`](data/processed/mu_math_18_llms_summary.csv)). Across the 18-model pool, monetary cost spans **15.5×** (`0.0258` to `0.3995` cents/query), mean latency spans **7.5×** (`3.75` to `27.96` s), and KL information rates span **4.7×** (`0.34` to `1.64` nats/query).
 
 ![Recovered 18-LLM mu-MATH Model Characteristics](figures/reproduced/fig3_model_characteristics_reproduced.png)
-*Reproduced Figure 3 ([`figures/reproduced/fig3_model_characteristics_reproduced.png`](figures/reproduced/fig3_model_characteristics_reproduced.png); vector PDF in [`figures/reproduced/fig3_model_characteristics_reproduced.pdf`](figures/reproduced/fig3_model_characteristics_reproduced.pdf)): empirical TPR ($\gamma_{j,A}$) vs. TNR ($\gamma_{j,B}$), marker size proportional to speed ($1/\mu_j$), and color encoding monetary cost $c_j$.*
+*Reproduced Figure 3 ([`figures/reproduced/fig3_model_characteristics_reproduced.png`](figures/reproduced/fig3_model_characteristics_reproduced.png); vector PDF in [`figures/reproduced/fig3_model_characteristics_reproduced.pdf`](figures/reproduced/fig3_model_characteristics_reproduced.pdf)): empirical TPR (γ_A) vs. TNR (γ_B), marker size proportional to speed (1/μ_j), and color encoding monetary cost c_j.*
 
 ### Pareto-Dominant Specialist Highlights
 
@@ -60,7 +60,7 @@ Because asymmetric binary channels produce distinct per-query KL information rat
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | **Gemini 3 Flash Preview** | 88.52% | 90.35% | 86.40% | 0.2412 | 5.16 | 1.4994 | 1.6364 | $B$-specialist (all $C_w \ge 0.005$, all $\rho$); also $A$-specialist for $\rho \ge 1.4, x \ge 2$ |
 | **Gemini 2.5 Flash** | 79.76% | 72.68% | 87.94% | 0.1435 | 3.81 | 0.9861 | 0.8114 | Fast high-TNR $A$-specialist across $C_w \in [0.01, 1.2]$ ($\rho = 1$) & $\rho \le 1.4, x = 1$ |
-| **Mistral Small 3.2 24B** | 75.26% | 72.81% | 78.09% | 0.0258 | 10.25 | 0.5875 | 0.5607 | Ultra-low-cost specialist at $C_w \in \{0.001, 0.005\}$ ($\rho = 1$) |
+| **Mistral Small 3.2 24B** | 75.26% | 72.81% | 78.09% | 0.0258 | 10.25 | 0.5875 | 0.5607 | Ultra-low-cost specialist at $C_w \in \lbrace 0.001, 0.005 \rbrace$ ($\rho = 1$) |
 
 ---
 
@@ -88,12 +88,12 @@ All **20/20 automated unit and numerical verification tests** (`python3 -m unitt
 
 | Audit Diagnostic | Key Quantitative Result | Implementation / Artifact |
 |---|---|---|
-| **Exact Pathwise CRN Jensen Gap Decomposition** | Separates Policy `2LLM`'s structural restriction gap from convex stochastic-latency Jensen variance ($\mathbb{E}[W^\rho] > (\mathbb{E}[W])^\rho$) on identical trajectories: stochastic latency accounts for **`+0.00 ± 0.008 pp`** ($\approx 0\%$) at $\rho = 1$, rising to **`38.7%`** of the gap at $\rho = 2, x = 2$ (`+4.88 ± 0.12 pp`) and **`29.8%`** at $\rho = 2, x = 10$ (`+1.45 ± 0.06 pp`). | `paired_jensen_decomposition` in [`monte_carlo.py`](src/llm_orchestration/monte_carlo.py) |
+| **Exact Pathwise CRN Jensen Gap Decomposition** | Separates Policy `2LLM`'s structural restriction gap from convex stochastic-latency Jensen variance ($\mathbb{E}[W^\rho] > (\mathbb{E}[W])^\rho$) on identical trajectories: stochastic latency accounts for **`+0.00 ± 0.008 pp`** (~0%) at $\rho = 1$, rising to **`38.7%`** of the gap at $\rho = 2, x = 2$ (`+4.88 ± 0.12 pp`) and **`29.8%`** at $\rho = 2, x = 10$ (`+1.45 ± 0.06 pp`). | `paired_jensen_decomposition` in [`monte_carlo.py`](src/llm_orchestration/monte_carlo.py) |
 | **2D Bellman $W_{\max}$ Truncation Decay** | Compares `tangent_1d` vs. `zero` upper-tail boundaries across $W_{\max} \in [50, 750]\,\text{s}$ ($\rho = 2$): boundary discrepancy drops exponentially from `5.01` ($\alpha = 10^{-6}$) and `31.91` ($\alpha = 10^{-10}$) at $W_{\max} = 50\,\text{s}$ down to **`0.0`** and **`1.4e-14`** by $W_{\max} = 500\,\text{s}$. | [`bellman_nonlinear.py`](src/llm_orchestration/bellman_nonlinear.py) & `test_16` |
 | **Anisotropic $(N_L, \Delta w)$ Grid Refinement** | Refining up to $8{,}001 \times 8{,}001$ ($\Delta w = 0.0625\,\text{s}$) isolates $w$-interpolation error (`< 1e-10`, because $w^2$ is affine in $w$ along increments) from $L$-discretization error (`+0.0020%`). | `run_sensitivity_checks.py` & `test_17` |
-| **Switch-Threshold Sensitivity ($q$-Sweep)** | Sweeping the switching threshold $q \in \{-5, -2, 0, 2, 5\}$ at $C_w = 0.01, \rho = 1$ confirms $q = 0$ achieves minimum expected total cost across $\alpha \in \{5\%, 1\%, 10^{-4}\}$. | [`results/sensitivity_and_decomposition.json`](results/sensitivity_and_decomposition.json) |
+| **Switch-Threshold Sensitivity ($q$-Sweep)** | Sweeping the switching threshold $q \in \lbrace -5, -2, 0, 2, 5 \rbrace$ at $C_w = 0.01, \rho = 1$ confirms $q = 0$ achieves minimum expected total cost across $\alpha \in \lbrace 0.05, 0.01, 10^{-4} \rbrace$. | [`results/sensitivity_and_decomposition.json`](results/sensitivity_and_decomposition.json) |
 | **Policy `2LLM` vs. Best Single-LLM Savings** | At $C_w = 0.01, \rho = 1$, Policy `2LLM` reduces expected total cost vs. the best single LLM (`Gemini 3 Flash Preview`) by **`17.63%`** at $x = 1$, **`4.67%`** at $x = 2$, and **`3.77%`** at $x = 10$ (converging toward the `2.97%` asymptotic lower bound), while empirical error rates remain strictly $\le \alpha$. | [`results/sensitivity_and_decomposition.json`](results/sensitivity_and_decomposition.json) |
-| **Numerical Hardening & Artifact Integrity** | Chan–Welford parallel batch variance merging (`test_18`), exact asymmetric-prior zero-query stopping (`test_14`), overflow-free LLR stability down to $\alpha = 10^{-15}$ and $|L| = 500$ (`test_19`), and full 170-setting production CSV integrity verification (`test_20`). | [`tests/test_phase_d_independent_audit.py`](tests/test_phase_d_independent_audit.py) |
+| **Numerical Hardening & Artifact Integrity** | Chan–Welford parallel batch variance merging (`test_18`), exact asymmetric-prior zero-query stopping (`test_14`), overflow-free LLR stability down to $\alpha = 10^{-15}$ and $\lvert L \rvert = 500$ (`test_19`), and full 170-setting production CSV integrity verification (`test_20`). | [`tests/test_phase_d_independent_audit.py`](tests/test_phase_d_independent_audit.py) |
 
 See [`docs/reproduction_report.md`](docs/reproduction_report.md) for the complete 20-test inventory and numerical tables.
 
