@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cost-efficient-llm-orchestration"
-version = "1.0.0"
+version = "1.1.0"
 description = "Reproducible numerical framework for cost-efficient adaptive LLM orchestration using Bayesian sequential inference, Monte Carlo simulation, and Bellman-based optimization."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -32,6 +32,12 @@ from .waiting_time import (
     gamma_moment_match,
     GammaMixtureLatency,
 )
+from .monte_carlo import (
+    MonteCarloResult,
+    PairedDecompositionResult,
+    simulate_policy_monte_carlo,
+    paired_jensen_decomposition,
+)
 
 __all__ = [
     "ModelSpec",
@@ -48,6 +54,10 @@ __all__ = [
     "single_model_lower_bound",
     "gamma_moment_match",
     "GammaMixtureLatency",
+    "MonteCarloResult",
+    "PairedDecompositionResult",
+    "simulate_policy_monte_carlo",
+    "paired_jensen_decomposition",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

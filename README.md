@@ -71,10 +71,24 @@ python3 experiments/run_sensitivity_checks.py
 python3 scripts/generate_figures.py
 ```
 
-*Performance note:* If `clang` or `gcc` is available on `PATH`, `bellman_nonlinear.py` automatically compiles `src/llm_orchestration/_fast_kernels.c` into a temporary shared library for ~100x faster 2D backward induction (~0.25 s per $4{,}001 \times 4{,}001$ grid). On machines without a C compiler, it transparently falls back to an identical pure-NumPy implementation.
+*Performance note:* If `clang` or `gcc` is available on `PATH`, `bellman_nonlinear.py` automatically compiles `src/llm_orchestration/_fast_kernels.c` into a temporary shared library for ~100x faster 2D backward induction (~5.7 s per $4{,}001 \times 4{,}001$ grid on Apple Silicon). On machines without a C compiler, it transparently falls back to an identical pure-NumPy implementation (verified to `< 1e-12`).
 
 ---
 
-## License & Citation
+## Independent Verification (`v1.1.0` Audit)
 
-Distributed under the MIT License for academic reproducibility. See `CITATION.cff` for full bibliographic citation of the underlying paper.
+Release `v1.1.0` expands verification from 13 to **20 independent automated tests** (`python3 -m unittest discover -s tests -v`), adding:
+- **Exact pathwise Common Random Numbers (`paired_jensen_decomposition`)** with paired standard errors and 95% CIs (proving stochastic-latency Jensen variance accounts for `38.7%` of the gap at $\rho=2, x=2$ and `29.8%` at $\rho=2, x=10$, while remaining statistically zero at $\rho=1$: `+0.00 ± 0.008 pp`).
+- **Chan's parallel batch-merging Welford variance accumulator** (eliminating catastrophic cancellation across large batches) and exact asymmetric-prior terminal stopping.
+- **Independent 2D Bellman $W_{\max}$ truncation decay audit** (`W_max = 50..750 s` at $\alpha \in \{10^{-6}, 10^{-10}\}$), proving genuine boundary sensitivity at small $W_{\max}$ (`|tangent_1d - zero| = 5.01` at $50\,\mathrm{s}$ for $\alpha=10^{-6}$; `31.91` for $\alpha=10^{-10}$) and exponential decay to `< 1e-14` by $W_{\max} = 500\,\mathrm{s}$.
+- **Anisotropic $(N_L, \Delta w)$ grid-refinement audit up to $8{,}001 \times 8{,}001$**, isolating $w$-interpolation error (`< 1e-10`) from $L$-discretization error (`+0.0020%`).
+- **Switch-threshold $q$-sweep (`q in {-5, -2, 0, 2, 5}`)** and **Best Single-LLM vs. Policy 2LLM** savings benchmarks (`17.63%` at $x=1$ down to `3.77%` at $x=10$, converging toward the `2.97%` asymptotic LB).
+- **Production CSV artifact integrity checks** across all 170 settings (82,000,000 trajectories, 0 unfinished paths).
+
+---
+
+## Provenance, Reconstruction Transparency, and Licensing
+
+- **Transparent Reconstruction History:** This repository is an **independently engineered, AI-assisted clean-room Python/C99 reconstruction** built from the published mathematical formulation of *Sequential Sampling for Binary Classification: Two LLMs are (Almost) All You Need* (`arXiv:2604.01086v3`) and the recovered 18-LLM, 10-repeat $\mu$-MATH summary workbook (`data/recovered/`). While two early June–July 2026 1D scripts were archived separately, the final August–September 2026 2D Bellman and Gamma-mixture production scripts and raw per-query API logs were not retained. This repository is explicitly distinguished from the historical codebase and independently reproduces all 170 published settings with zero API spend.
+- **Security & Privacy:** No API keys, credentials, private host paths, or unpublished raw user transcripts are stored in this repository.
+- **License Notice (Pending Co-Author Approval):** All rights reserved pending final co-author publication and licensing approval. Keep this repository **Private** until all co-authors explicitly authorize public open-source licensing. See `CITATION.cff` for full bibliographic citation of the underlying paper.
