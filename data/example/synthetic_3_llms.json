@@ -1,0 +1,77 @@
+{
+  "name": "synthetic_complementary_example",
+  "provenance": "synthetic_validation_example",
+  "notes": "Analytically tractable 3-model synthetic example for unit tests and verification.",
+  "num_models": 3,
+  "models": [
+    {
+      "rank": 1,
+      "name": "Synthetic-Specialist-A",
+      "model_id": "synthetic/spec-a",
+      "gamma_a": 0.72,
+      "gamma_b": 0.92,
+      "cost_cents": 0.1,
+      "mean_latency_s": 4.0,
+      "accuracy": 0.82,
+      "f1": null,
+      "sampling_latency_mean_s": null,
+      "sampling_latency_var_s2": null,
+      "repeat_latency_means": [
+        3.8,
+        4.0,
+        4.2
+      ],
+      "repeat_latency_vars": [
+        0.64,
+        0.8,
+        0.96
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Synthetic-Specialist-B",
+      "model_id": "synthetic/spec-b",
+      "gamma_a": 0.92,
+      "gamma_b": 0.72,
+      "cost_cents": 0.1,
+      "mean_latency_s": 4.0,
+      "accuracy": 0.82,
+      "f1": null,
+      "sampling_latency_mean_s": null,
+      "sampling_latency_var_s2": null,
+      "repeat_latency_means": [
+        3.8,
+        4.0,
+        4.2
+      ],
+      "repeat_latency_vars": [
+        0.64,
+        0.8,
+        0.96
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Synthetic-Generalist",
+      "model_id": "synthetic/generalist",
+      "gamma_a": 0.84,
+      "gamma_b": 0.84,
+      "cost_cents": 0.22,
+      "mean_latency_s": 8.0,
+      "accuracy": 0.84,
+      "f1": null,
+      "sampling_latency_mean_s": null,
+      "sampling_latency_var_s2": null,
+      "repeat_latency_means": [
+        7.5,
+        8.0,
+        8.5
+      ],
+      "repeat_latency_vars": [
+        2.0,
+        2.5,
+        3.0
+      ]
+    }
+  ]
+}

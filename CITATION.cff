@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Cost-Efficient LLM Orchestration: Reproducible Numerical Framework"
+message: "If you use this reconstructed computational framework, please cite both the underlying research manuscript and this software repository."
+type: software
+authors:
+  - family-names: Baxi
+    given-names: Preet
+    affiliation: "University of Michigan"
+    email: "preetb@umich.edu"
+version: "1.0.0"
+date-released: "2026-12-05"
+preferred-citation:
+  type: article
+  title: "Sequential Sampling for Binary Classification: Two LLMs are (Almost) All You Need"
+  authors:
+    - family-names: Li
+      given-names: Guokai
+    - family-names: Liang
+      given-names: Jiaxin
+    - family-names: Liu
+      given-names: Mo
+    - family-names: Lei
+      given-names: Yanzhe
+    - family-names: Jasin
+      given-names: Stefanus
+    - family-names: Yang
+      given-names: Fenghua
+    - family-names: Baxi
+      given-names: Preet
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2604.01086"

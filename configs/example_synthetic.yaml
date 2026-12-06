@@ -1,0 +1,11 @@
+experiment_name: example_synthetic_validation
+description: "Fast self-contained synthetic 3-LLM verification run."
+dataset_json: data/example/synthetic_3_llms.json
+c_w_values: [0.01, 0.05]
+rho_values: [1.0, 1.5]
+x_alpha_values: [1, 2, 3, 4]
+n_paths: 50000
+prior_a: 0.5
+latency_mode: gamma_mixture
+base_seed: 42
+output_csv: results/example_synthetic_validation.csv

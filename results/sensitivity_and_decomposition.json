@@ -1,0 +1,270 @@
+{
+  "linear_bellman_grid_sensitivity_alpha1e-4_cw001": [
+    {
+      "delta_l": 0.02,
+      "num_points": 923,
+      "iterations": 68,
+      "value_at_zero": 1.7657311400182554
+    },
+    {
+      "delta_l": 0.01,
+      "num_points": 1843,
+      "iterations": 68,
+      "value_at_zero": 1.76566551337771
+    },
+    {
+      "delta_l": 0.005,
+      "num_points": 3685,
+      "iterations": 68,
+      "value_at_zero": 1.7662891040017477
+    },
+    {
+      "delta_l": 0.0025,
+      "num_points": 7369,
+      "iterations": 68,
+      "value_at_zero": 1.7669452734395301
+    },
+    {
+      "delta_l": 0.001,
+      "num_points": 18421,
+      "iterations": 68,
+      "value_at_zero": 1.766095904742432
+    }
+  ],
+  "nonlinear_bellman_grid_sensitivity_alpha1e-6_cw001_rho2": [
+    {
+      "num_l": 1001,
+      "delta_w": 0.5,
+      "w_max": 500.0,
+      "tail_boundary": "tangent_1d",
+      "value_at_zero": 27.23467721937847,
+      "backend": "c"
+    },
+    {
+      "num_l": 2001,
+      "delta_w": 0.25,
+      "w_max": 500.0,
+      "tail_boundary": "tangent_1d",
+      "value_at_zero": 27.251727333431475,
+      "backend": "c"
+    },
+    {
+      "num_l": 4001,
+      "delta_w": 0.125,
+      "w_max": 500.0,
+      "tail_boundary": "tangent_1d",
+      "value_at_zero": 27.253581818446875,
+      "backend": "c"
+    },
+    {
+      "num_l": 4001,
+      "delta_w": 0.125,
+      "w_max": 500.0,
+      "tail_boundary": "zero",
+      "value_at_zero": 27.253581818446875,
+      "backend": "c"
+    },
+    {
+      "num_l": 4001,
+      "delta_w": 0.125,
+      "w_max": 750.0,
+      "tail_boundary": "tangent_1d",
+      "value_at_zero": 27.253581818446875,
+      "backend": "c"
+    }
+  ],
+  "gap_decomposition_two_llm_vs_stochastic_latency": [
+    {
+      "rho": 1.0,
+      "x_alpha": 1,
+      "specialist_a": "Gemini 2.5 Flash",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 0.42128813987926617,
+      "mc_det_2llm": 0.56316318,
+      "mc_gamma_2llm": 0.5633248246670917,
+      "gap_total_pct": 33.71485483273532,
+      "gap_two_llm_only_pct": 33.67648568540115,
+      "gap_stochastic_latency_jensen_pct": 0.03836914733417274
+    },
+    {
+      "rho": 1.0,
+      "x_alpha": 2,
+      "specialist_a": "Gemini 2.5 Flash",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 0.9195000496187185,
+      "mc_det_2llm": 1.0191380120000002,
+      "mc_gamma_2llm": 1.0192748606943811,
+      "gap_total_pct": 10.850984849542472,
+      "gap_two_llm_only_pct": 10.836101903702758,
+      "gap_stochastic_latency_jensen_pct": 0.014882945839714168
+    },
+    {
+      "rho": 1.0,
+      "x_alpha": 5,
+      "specialist_a": "Gemini 2.5 Flash",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 2.1833963406138075,
+      "mc_det_2llm": 2.2952374320000004,
+      "mc_gamma_2llm": 2.2938615138365774,
+      "gap_total_pct": 5.059327579147422,
+      "gap_two_llm_only_pct": 5.1223449130977095,
+      "gap_stochastic_latency_jensen_pct": -0.0630173339502873
+    },
+    {
+      "rho": 1.0,
+      "x_alpha": 10,
+      "specialist_a": "Gemini 2.5 Flash",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 4.266428243069135,
+      "mc_det_2llm": 4.3663475,
+      "mc_gamma_2llm": 4.366390338669145,
+      "gap_total_pct": 2.3429925432919183,
+      "gap_two_llm_only_pct": 2.341988455874887,
+      "gap_stochastic_latency_jensen_pct": 0.0010040874170313963
+    },
+    {
+      "rho": 1.4,
+      "x_alpha": 1,
+      "specialist_a": "Gemini 2.5 Flash",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 0.6446733277610922,
+      "mc_det_2llm": 0.7547864444185148,
+      "mc_gamma_2llm": 0.7730342813748918,
+      "gap_total_pct": 19.911007340661776,
+      "gap_two_llm_only_pct": 17.08045174442662,
+      "gap_stochastic_latency_jensen_pct": 2.830555596235154
+    },
+    {
+      "rho": 1.4,
+      "x_alpha": 2,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 1.431014270136639,
+      "mc_det_2llm": 1.5092020369656216,
+      "mc_gamma_2llm": 1.5182745348541966,
+      "gap_total_pct": 6.097791373472858,
+      "gap_two_llm_only_pct": 5.463800638516124,
+      "gap_stochastic_latency_jensen_pct": 0.6339907349567335
+    },
+    {
+      "rho": 1.4,
+      "x_alpha": 5,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 3.7115100194463655,
+      "mc_det_2llm": 3.9384705516133125,
+      "mc_gamma_2llm": 3.9548723649315747,
+      "gap_total_pct": 6.556963182373702,
+      "gap_two_llm_only_pct": 6.115045654674051,
+      "gap_stochastic_latency_jensen_pct": 0.4419175276996503
+    },
+    {
+      "rho": 1.4,
+      "x_alpha": 10,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 8.174182568286728,
+      "mc_det_2llm": 8.403777201739373,
+      "mc_gamma_2llm": 8.422230958449887,
+      "gap_total_pct": 3.034534500434448,
+      "gap_two_llm_only_pct": 2.8087778996202126,
+      "gap_stochastic_latency_jensen_pct": 0.22575660081423532
+    },
+    {
+      "rho": 1.8,
+      "x_alpha": 1,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 1.0733218887281084,
+      "mc_det_2llm": 1.5120414653966887,
+      "mc_gamma_2llm": 1.5698189085085008,
+      "gap_total_pct": 46.25797954877672,
+      "gap_two_llm_only_pct": 40.874930556802965,
+      "gap_stochastic_latency_jensen_pct": 5.383048991973752
+    },
+    {
+      "rho": 1.8,
+      "x_alpha": 2,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 2.8324747111914177,
+      "mc_det_2llm": 3.030589529205415,
+      "mc_gamma_2llm": 3.1106964214156942,
+      "gap_total_pct": 9.82256643369108,
+      "gap_two_llm_only_pct": 6.994407301545324,
+      "gap_stochastic_latency_jensen_pct": 2.828159132145756
+    },
+    {
+      "rho": 1.8,
+      "x_alpha": 5,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 10.346160476377268,
+      "mc_det_2llm": 11.018467640097168,
+      "mc_gamma_2llm": 11.16907786187137,
+      "gap_total_pct": 7.953843238494297,
+      "gap_two_llm_only_pct": 6.498131990654274,
+      "gap_stochastic_latency_jensen_pct": 1.4557112478400231
+    },
+    {
+      "rho": 1.8,
+      "x_alpha": 10,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 30.205074945219128,
+      "mc_det_2llm": 31.161055549598682,
+      "mc_gamma_2llm": 31.402729769995762,
+      "gap_total_pct": 3.965078143155542,
+      "gap_two_llm_only_pct": 3.1649668345910453,
+      "gap_stochastic_latency_jensen_pct": 0.8001113085644969
+    },
+    {
+      "rho": 2.0,
+      "x_alpha": 1,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 1.520573509416399,
+      "mc_det_2llm": 2.1671914118399997,
+      "mc_gamma_2llm": 2.3120308762128277,
+      "gap_total_pct": 52.04992470901276,
+      "gap_two_llm_only_pct": 42.524606565832826,
+      "gap_stochastic_latency_jensen_pct": 9.52531814317993
+    },
+    {
+      "rho": 2.0,
+      "x_alpha": 2,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 4.541255252640715,
+      "mc_det_2llm": 4.89315035376,
+      "mc_gamma_2llm": 5.118544535361445,
+      "gap_total_pct": 12.712108230098702,
+      "gap_two_llm_only_pct": 7.748850957335204,
+      "gap_stochastic_latency_jensen_pct": 4.963257272763498
+    },
+    {
+      "rho": 2.0,
+      "x_alpha": 5,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 20.08396990666763,
+      "mc_det_2llm": 21.47647853232,
+      "mc_gamma_2llm": 21.936183355520647,
+      "gap_total_pct": 9.22234726232141,
+      "gap_two_llm_only_pct": 6.933433141572654,
+      "gap_stochastic_latency_jensen_pct": 2.288914120748756
+    },
+    {
+      "rho": 2.0,
+      "x_alpha": 10,
+      "specialist_a": "Gemini 3 Flash Preview",
+      "specialist_b": "Gemini 3 Flash Preview",
+      "bellman_det": 68.03472245812928,
+      "mc_det_2llm": 70.35652809359995,
+      "mc_gamma_2llm": 71.28626320400274,
+      "gap_total_pct": 4.779237172422592,
+      "gap_two_llm_only_pct": 3.412677455838201,
+      "gap_stochastic_latency_jensen_pct": 1.366559716584391
+    }
+  ]
+}

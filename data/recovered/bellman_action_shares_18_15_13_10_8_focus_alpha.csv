@@ -1,0 +1,129 @@
+candidate_set_size,alpha,model,bellman_action_share
+18,0.05,Gemini 3 Flash Preview,0.19715281965236084
+18,0.05,GLM 5.1,0.0
+18,0.05,GPT-4.1 Mini,0.2244841779618803
+18,0.05,Kimi K2 0905,0.0
+18,0.05,DeepSeek V3.2,0.0
+18,0.05,DeepSeek V3,0.0
+18,0.05,Mistral Medium 3.1,0.0
+18,0.05,Grok 4.3,0.0
+18,0.05,Llama 4 Maverick,0.0
+18,0.05,Gemini 2.5 Flash,0.08011955011404452
+18,0.05,Qwen3-235B-A22B-2507,0.0
+18,0.05,Mistral Large 2512,0.0
+18,0.05,Qwen2.5-72B-Instruct,0.0
+18,0.05,Mistral Small 3.2 24B,0.4959035733948562
+18,0.05,Llama 3.3 70B Instruct,0.0
+18,0.05,Qwen2.5-7B-Instruct,0.002339878876858139
+18,0.05,Llama 3.1 70B Instruct,0.0
+18,0.05,Claude 3.5 Haiku,0.0
+18,0.01,Gemini 3 Flash Preview,0.3365596774267536
+18,0.01,GLM 5.1,0.0
+18,0.01,GPT-4.1 Mini,0.199544030422437
+18,0.01,Kimi K2 0905,0.0
+18,0.01,DeepSeek V3.2,0.0
+18,0.01,DeepSeek V3,0.0
+18,0.01,Mistral Medium 3.1,0.0
+18,0.01,Grok 4.3,0.0
+18,0.01,Llama 4 Maverick,0.0
+18,0.01,Gemini 2.5 Flash,0.1281485525030161
+18,0.01,Qwen3-235B-A22B-2507,0.0
+18,0.01,Mistral Large 2512,0.0
+18,0.01,Qwen2.5-72B-Instruct,0.0
+18,0.01,Mistral Small 3.2 24B,0.3338853286971839
+18,0.01,Llama 3.3 70B Instruct,0.0
+18,0.01,Qwen2.5-7B-Instruct,0.001862410950609412
+18,0.01,Llama 3.1 70B Instruct,0.0
+18,0.01,Claude 3.5 Haiku,0.0
+15,0.05,Gemini 2.5 Flash,0.08188582374480395
+15,0.05,Gemini 3 Flash Preview,0.19658331270116366
+15,0.05,GPT-4.1 Mini,0.22437158754772546
+15,0.05,Mistral Small 3.2 24B,0.49482023950691284
+15,0.05,Mistral Medium 3.1,0.0
+15,0.05,DeepSeek V3,0.0
+15,0.05,Grok 4.3,0.0
+15,0.05,Mistral Large 2512,0.0
+15,0.05,Llama 4 Maverick,0.0
+15,0.05,Qwen2.5-7B-Instruct,0.0023390364993940657
+15,0.05,DeepSeek V3.2,0.0
+15,0.05,Kimi K2 0905,0.0
+15,0.05,GLM 5.1,0.0
+15,0.05,Llama 3.3 70B Instruct,0.0
+15,0.05,Qwen2.5-72B-Instruct,0.0
+15,0.01,Gemini 2.5 Flash,0.12702060548350325
+15,0.01,Gemini 3 Flash Preview,0.33899476736999684
+15,0.01,GPT-4.1 Mini,0.19816239922723713
+15,0.01,Mistral Small 3.2 24B,0.33421993526737687
+15,0.01,Mistral Medium 3.1,0.0
+15,0.01,DeepSeek V3,0.0
+15,0.01,Grok 4.3,0.0
+15,0.01,Mistral Large 2512,0.0
+15,0.01,Llama 4 Maverick,0.0
+15,0.01,Qwen2.5-7B-Instruct,0.0016022926518858985
+15,0.01,DeepSeek V3.2,0.0
+15,0.01,Kimi K2 0905,0.0
+15,0.01,GLM 5.1,0.0
+15,0.01,Llama 3.3 70B Instruct,0.0
+15,0.01,Qwen2.5-72B-Instruct,0.0
+13,0.05,Gemini 2.5 Flash,0.08109501435656487
+13,0.05,Gemini 3 Flash Preview,0.19778778386844165
+13,0.05,GPT-4.1 Mini,0.22248107543722265
+13,0.05,Mistral Small 3.2 24B,0.49607152179587577
+13,0.05,Mistral Medium 3.1,0.0
+13,0.05,DeepSeek V3,0.0
+13,0.05,Grok 4.3,0.0
+13,0.05,Mistral Large 2512,0.0
+13,0.05,Llama 4 Maverick,0.0
+13,0.05,Qwen2.5-7B-Instruct,0.0025646045418950664
+13,0.05,DeepSeek V3.2,0.0
+13,0.05,Kimi K2 0905,0.0
+13,0.05,GLM 5.1,0.0
+13,0.01,Gemini 2.5 Flash,0.12502304572271386
+13,0.01,Gemini 3 Flash Preview,0.33922842920353985
+13,0.01,GPT-4.1 Mini,0.20064988938053097
+13,0.01,Mistral Small 3.2 24B,0.33349465339233036
+13,0.01,Mistral Medium 3.1,0.0
+13,0.01,DeepSeek V3,0.0
+13,0.01,Grok 4.3,0.0
+13,0.01,Mistral Large 2512,0.0
+13,0.01,Llama 4 Maverick,0.0
+13,0.01,Qwen2.5-7B-Instruct,0.0016039823008849557
+13,0.01,DeepSeek V3.2,0.0
+13,0.01,Kimi K2 0905,0.0
+13,0.01,GLM 5.1,0.0
+10,0.05,Gemini 2.5 Flash,0.0811279543602282
+10,0.05,Gemini 3 Flash Preview,0.19689649551752242
+10,0.05,GPT-4.1 Mini,0.2238239608801956
+10,0.05,Mistral Small 3.2 24B,0.49567400162999187
+10,0.05,Mistral Medium 3.1,0.0
+10,0.05,DeepSeek V3,0.0
+10,0.05,Grok 4.3,0.0
+10,0.05,Mistral Large 2512,0.0
+10,0.05,Llama 4 Maverick,0.0
+10,0.05,Qwen2.5-7B-Instruct,0.0024775876120619396
+10,0.01,Gemini 2.5 Flash,0.12660536968878228
+10,0.01,Gemini 3 Flash Preview,0.3386910751783999
+10,0.01,GPT-4.1 Mini,0.19943573696520225
+10,0.01,Mistral Small 3.2 24B,0.33368255149819187
+10,0.01,Mistral Medium 3.1,0.0
+10,0.01,DeepSeek V3,0.0
+10,0.01,Grok 4.3,0.0
+10,0.01,Mistral Large 2512,0.0
+10,0.01,Llama 4 Maverick,0.0
+10,0.01,Qwen2.5-7B-Instruct,0.0015852666694236523
+8,0.05,Gemini 2.5 Flash,0.08144480084665487
+8,0.05,Gemini 3 Flash Preview,0.19714776609852816
+8,0.05,GPT-4.1 Mini,0.22201171989834914
+8,0.05,Mistral Small 3.2 24B,0.4993957131564678
+8,0.05,Mistral Medium 3.1,0.0
+8,0.05,DeepSeek V3,0.0
+8,0.05,Grok 4.3,0.0
+8,0.05,Mistral Large 2512,0.0
+8,0.01,Gemini 2.5 Flash,0.12829502065346743
+8,0.01,Gemini 3 Flash Preview,0.3368743653481224
+8,0.01,GPT-4.1 Mini,0.19953684771571273
+8,0.01,Mistral Small 3.2 24B,0.33529376628269747
+8,0.01,Mistral Medium 3.1,0.0
+8,0.01,DeepSeek V3,0.0
+8,0.01,Grok 4.3,0.0
+8,0.01,Mistral Large 2512,0.0

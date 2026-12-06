@@ -1,0 +1,16 @@
+{
+  "fig4a_comparison": {
+    "n_compared": 110,
+    "mae_pct_pts": 0.06991098121382804,
+    "median_abs_diff_pct_pts": 0.05362019214322311,
+    "max_abs_diff_pct_pts": 0.2842773205459679,
+    "rmse_pct_pts": 0.09267986078020168
+  },
+  "fig4b_comparison": {
+    "n_compared": 60,
+    "mae_pct_pts": 0.0634785765290649,
+    "median_abs_diff_pct_pts": 0.05632793353753707,
+    "max_abs_diff_pct_pts": 0.2408222538499576,
+    "rmse_pct_pts": 0.082994650529198
+  }
+}

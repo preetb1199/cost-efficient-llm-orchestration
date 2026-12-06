@@ -1,0 +1,52 @@
+{
+  "experiment_name": "fig4b_varying_rho_cw001",
+  "timestamp_utc": "2026-12-06T01:48:55.378424+00:00",
+  "dataset": {
+    "name": "mu_math_18_llms_recovered",
+    "provenance": "recovered_from_workbook:mu_math_18_model_10_repeat_summary_latency.xlsx",
+    "num_models": 18
+  },
+  "config": {
+    "experiment_name": "fig4b_varying_rho_cw001",
+    "description": "Reproduce Figure 4b: C_w = 0.01 with 6 waiting-cost exponents rho in [1, 2] and x = log10(1/alpha) in 1..10.",
+    "dataset_json": "data/processed/mu_math_18_llms.json",
+    "c_w": 0.01,
+    "rho_values": [
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0
+    ],
+    "x_alpha_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "n_paths": 1000000,
+    "prior_a": 0.5,
+    "latency_mode": "gamma_mixture",
+    "solver_mode": "nonlinear_2d",
+    "nonlinear_num_l": 4001,
+    "nonlinear_delta_w": 0.125,
+    "nonlinear_w_max": 500.0,
+    "base_seed": 20260927,
+    "output_csv": "results/fig4b_varying_rho_cw001.csv",
+    "manifest_json": "results/fig4b_varying_rho_cw001_manifest.json"
+  },
+  "outputs": [
+    "results/fig4b_varying_rho_cw001.csv"
+  ],
+  "diagnostics": {
+    "wall_clock_seconds": 646.89,
+    "num_points": 60
+  }
+}
