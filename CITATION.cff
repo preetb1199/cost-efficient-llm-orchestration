@@ -1,16 +1,19 @@
 cff-version: 1.2.0
 title: "Cost-Efficient LLM Orchestration: Reproducible Numerical Framework"
-message: "If you use this reconstructed computational framework, please cite both the underlying research manuscript and this software repository."
+message: "If you use this independently reconstructed computational framework, please cite both the underlying arXiv preprint and this software repository."
 type: software
 authors:
   - family-names: Baxi
     given-names: Preet
     affiliation: "University of Michigan"
     email: "preetb@umich.edu"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-05"
+repository-code: "https://github.com/preetb1199/cost-efficient-llm-orchestration"
+url: "https://github.com/preetb1199/cost-efficient-llm-orchestration"
+license: MIT
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Sequential Sampling for Binary Classification: Two LLMs are (Almost) All You Need"
   authors:
     - family-names: Li
@@ -28,6 +31,9 @@ preferred-citation:
     - family-names: Baxi
       given-names: Preet
   year: 2026
+  notes: "Preprint (arXiv:2604.01086v3), under review at Management Science"
   identifiers:
     - type: other
-      value: "arXiv:2604.01086"
+      value: "arXiv:2604.01086v3"
+      description: "arXiv preprint identifier"
+  url: "https://arxiv.org/abs/2604.01086"
