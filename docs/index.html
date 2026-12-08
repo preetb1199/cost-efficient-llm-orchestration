@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost-Efficient LLM Orchestration — Sequential Sampling for Binary Classification (arXiv:2604.01086)</title>
+  <meta name="description" content="Reproducible Python/C99 numerical framework for cost- and latency-efficient adaptive LLM orchestration via Bayesian sequential inference, 82M Monte Carlo paths, and 1D/2D Bellman DP.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Cost-Efficient LLM Orchestration <span>arXiv:2604.01086 &middot; v1.1.0</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#findings">Validation &amp; Audits</a>
+        <a href="#figures">Figures</a>
+        <a href="#specialists">18-LLM Specialists</a>
+        <a href="#methodology">SPRT Explorer</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#citation">Citation</a>
+        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">Preprint Under Review &middot; Management Science</span>
+        <span class="pill pill-teal">MIT Code (Python/C99) &middot; 20/20 CI Tests</span>
+        <span class="pill pill-amber">Clean-Room Reconstruction &middot; $0.00 API</span>
+      </div>
+      <h1>Sequential Sampling for Binary Classification: Two LLMs are (Almost) All You Need</h1>
+      <p class="subtitle">
+        A reproducible Python/C99 numerical framework for cost- and latency-efficient adaptive LLM orchestration
+        combining Bayesian sequential inference, Gamma-mixture Monte Carlo simulation, CRN Jensen gap decomposition,
+        and 1D/2D Bellman dynamic programming.
+      </p>
+      <p class="author-line">
+        Guokai Li, Jiaxin Liang, Mo Liu, Yanzhe Lei, Stefanus Jasin, Fenghua Yang,
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; Preprint (v3), 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2604.01086" target="_blank" rel="noopener noreferrer">arXiv:2604.01086</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/cost-efficient-llm-orchestration" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/cost-efficient-llm-orchestration/blob/main/docs/methodology.md" target="_blank" rel="noopener noreferrer">Methodology Docs</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/cost-efficient-llm-orchestration/blob/main/docs/reproduction_report.md" target="_blank" rel="noopener noreferrer">Reproduction Report</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">82,000,000</div>
+      <div class="stat-label">Simulated Trajectories<br>(170 Settings &middot; 0 Unfinished)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">0.063&ndash;0.070 pp</div>
+      <div class="stat-label">MAE vs. Original Preprint PDF<br>(Zero Post-Hoc Tuning)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">18 LLMs</div>
+      <div class="stat-label">195,120 &mu;-MATH Evaluations<br>(15.5&times; Cost &middot; 7.5&times; Latency Span)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">~100&times; C99</div>
+      <div class="stat-label">2D Bellman Speedup<br>(&lt; 1e&minus;12 vs. Pure NumPy)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">20 / 20</div>
+      <div class="stat-label">Automated Audit Tests<br>(~0.8 s in GitHub CI)</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview &amp; Provenance Disclosure</h2>
+      <p>
+        When classifying binary inputs using a pool of heterogeneous LLMs that differ dramatically in accuracy,
+        asymmetry (true-positive vs. true-negative rates), API cost, and latency, querying a single frontier model
+        is rarely optimal. Because asymmetric binary channels carry distinct per-query KL information rates
+        (<em>I</em><sub>j,A</sub> vs. <em>I</em><sub>j,B</sub>), an adaptive sequential policy (<strong>Policy 2LLM</strong>)
+        can dynamically switch between just two Pareto-dominant specialist models based on the evolving posterior
+        log-likelihood ratio&mdash;achieving near-Bellman-optimal total cost while strictly respecting target error
+        rate &alpha;.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Preprint &amp; Clean-Room Disclosure:</strong> <code>arXiv:2604.01086v3</code> is a collaborative
+        <strong>preprint under review at <em>Management Science</em></strong> (not yet peer-reviewed). As co-author,
+        Preet Baxi led the Bellman/Monte Carlo numerical study and independently engineered this clean-room Python/C99
+        reconstruction from the mathematical specification and recovered 18-LLM &mu;-MATH summary workbook. The MIT
+        license applies exclusively to the reconstructed software; collaborative tables and untouched original figures
+        remain subject to co-author rights (see <code>NOTICE</code>).
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2>Independent Reproduction &amp; Numerical Audits</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Full-Scale Verification</div>
+          <h3>0.063&ndash;0.070 pp Preprint Fidelity</h3>
+          <p>
+            Reproduces all <strong>110</strong> Figure 4(a) settings (22M paths, 1D Linear Bellman, MAE <strong>0.070 pp</strong>)
+            and all <strong>60</strong> Figure 4(b) settings (60M paths, 4,001&times;4,001 2D Augmented Bellman, MAE
+            <strong>0.063 pp</strong>) with 0 unfinished paths.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">CRN Variance Analysis</div>
+          <h3>Exact Jensen Gap Decomposition</h3>
+          <p>
+            Pathwise Common Random Numbers isolate convex stochastic-latency Jensen variance
+            (E[W<sup>&rho;</sup>] &gt; (E[W])<sup>&rho;</sup>): <strong>~0%</strong> at &rho; = 1, rising to
+            <strong>38.7%</strong> of the gap at &rho; = 2, x = 2 (+4.88 &plusmn; 0.12 pp).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Economic Savings</div>
+          <h3>Up to 17.63% Lower Total Cost</h3>
+          <p>
+            At C<sub>w</sub> = 0.01, &rho; = 1, Policy <code>2LLM</code> cuts expected total cost vs. the best single LLM
+            (<code>Gemini 3 Flash Preview</code>) by <strong>17.63%</strong> at x = 1, <strong>4.67%</strong> at x = 2,
+            and <strong>3.77%</strong> at x = 10 while keeping error &le; &alpha;.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Independently Reproduced Preprint Figures ($0.00 API)</h2>
+
+      <div class="figure-card">
+        <img src="figures/fig3_model_characteristics_reproduced.png" alt="Figure 3: 18-LLM mu-MATH TPR vs TNR, speed, and cost">
+        <div class="figure-caption">
+          <strong>Reproduced Figure 3 &mdash; Empirical 18-LLM &mu;-MATH Model Characteristics.</strong>
+          True-positive rate (&gamma;<sub>A</sub>) vs. true-negative rate (&gamma;<sub>B</sub>) across 18 OpenRouter
+          models (1,084 tasks &times; 10 repeats = 195,120 evaluations), with marker size encoding speed (1/&mu;<sub>j</sub>)
+          and color encoding monetary cost c<sub>j</sub>.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig3_model_characteristics_reproduced.png">PNG</a>
+          <a href="figures/fig3_model_characteristics_reproduced.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="figure-card">
+          <img src="figures/fig4a_gap_varying_cw_reproduced.png" alt="Figure 4a: Relative gap varying waiting-cost weight Cw" loading="lazy">
+          <div class="figure-caption">
+            <strong>Reproduced Figure 4(a) &mdash; Varying Waiting-Cost Weight C<sub>w</sub> (&rho; = 1).</strong>
+            110 settings &times; 200,000 paths = 22M trajectories; MAE 0.070 pp vs. original vector PDF.
+          </div>
+          <div class="figure-links">
+            <a href="figures/fig4a_gap_varying_cw_reproduced.png">PNG</a>
+            <a href="figures/fig4a_gap_varying_cw_reproduced.pdf">PDF</a>
+          </div>
+        </div>
+        <div class="figure-card">
+          <img src="figures/fig4b_gap_varying_rho_reproduced.png" alt="Figure 4b: Relative gap varying latency curvature rho" loading="lazy">
+          <div class="figure-caption">
+            <strong>Reproduced Figure 4(b) &mdash; Varying Waiting-Penalty Curvature &rho; (C<sub>w</sub> = 0.01).</strong>
+            60 settings &times; 1,000,000 paths = 60M trajectories; MAE 0.063 pp vs. original vector PDF.
+          </div>
+          <div class="figure-links">
+            <a href="figures/fig4b_gap_varying_rho_reproduced.png">PNG</a>
+            <a href="figures/fig4b_gap_varying_rho_reproduced.pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specialists">
+      <h2>Pareto-Dominant Specialist Highlights (18-LLM Pool)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>TPR (&gamma;<sub>A</sub>)</th>
+              <th>TNR (&gamma;<sub>B</sub>)</th>
+              <th>Cost (cents)</th>
+              <th>Latency (s)</th>
+              <th>I<sub>A</sub> / I<sub>B</sub> (nats)</th>
+              <th>Dominant Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini 3 Flash Preview</strong></td>
+              <td>88.52%</td>
+              <td>90.35%</td>
+              <td>86.40%</td>
+              <td>0.2412</td>
+              <td>5.16</td>
+              <td>1.50 / 1.64</td>
+              <td>B-specialist (all C<sub>w</sub> &ge; 0.005)</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 2.5 Flash</strong></td>
+              <td>79.76%</td>
+              <td>72.68%</td>
+              <td>87.94%</td>
+              <td>0.1435</td>
+              <td>3.81</td>
+              <td>0.99 / 0.81</td>
+              <td>Fast high-TNR A-specialist</td>
+            </tr>
+            <tr>
+              <td><strong>Mistral Small 3.2 24B</strong></td>
+              <td>75.26%</td>
+              <td>72.81%</td>
+              <td>78.09%</td>
+              <td>0.0258</td>
+              <td>10.25</td>
+              <td>0.59 / 0.56</td>
+              <td>Ultra-low-cost specialist (low C<sub>w</sub>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Interactive SPRT Stopping Boundary &amp; Query-Depth Explorer</h2>
+      <div class="formula-box">
+        L<sub>stop</sub>(&alpha;) = log((1 &minus; &alpha;) / &alpha;), &nbsp;&nbsp;&nbsp;&nbsp; E[N<sub>queries</sub> | &theta;] &approx; L<sub>stop</sub>(&alpha;) / I<sub>j*,&theta;</sub>
+      </div>
+      <p>
+        Explore how target classification error &alpha; = 10<sup>&minus;x</sup> sets the symmetric sequential probability
+        ratio test (SPRT) log-likelihood threshold and asymptotic expected query count for the top &mu;-MATH specialists.
+      </p>
+      <div class="calc-card">
+        <label for="xSlider"><strong>Error Exponent x (&alpha; = 10<sup>&minus;x</sup>):</strong> <span id="xVal">2</span> (&alpha; = <span id="alphaVal">1.00e-2</span>)</label>
+        <input id="xSlider" type="range" min="1" max="10" step="1" value="2">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>LLR Boundary &plusmn;L<sub>stop</sub></small><strong id="llrVal">4.60 nats</strong></div>
+          <div class="calc-metric"><small>Asymptotic Queries (Gemini 3 Flash, B)</small><strong id="q3Val">2.81</strong></div>
+          <div class="calc-metric"><small>Asymptotic Queries (Gemini 2.5 Flash, A)</small><strong id="q25Val">4.66</strong></div>
+          <div class="calc-metric"><small>Asymptotic Queries (Mistral 24B, A)</small><strong id="qMistralVal">7.82</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproducibility &amp; Offline Quick Start</h2>
+<pre>git clone https://github.com/preetb1199/cost-efficient-llm-orchestration.git
+cd cost-efficient-llm-orchestration
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt &amp;&amp; pip install -e .
+
+# Fast 20-test verification suite (~0.8 s, tests C99 + pure-NumPy parity &lt; 1e-12)
+python3 -m unittest discover -s tests -v
+
+# Regenerate all figures from committed results (~3 s, $0.00 API)
+python3 scripts/generate_figures.py</pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+<pre>@misc{li2026sequential,
+  title         = {Sequential Sampling for Binary Classification: Two {LLMs} are (Almost) All You Need},
+  author        = {Li, Guokai and Liang, Jiaxin and Liu, Mo and Lei, Yanzhe and Jasin, Stefanus and Yang, Fenghua and Baxi, Preet},
+  year          = {2026},
+  eprint        = {2604.01086},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  note          = {Preprint (v3), under review at Management Science}
+}</pre>
+      <p>
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot;
+        <a href="https://www.preet-baxi.com/publications.html#two-llms-preprint">Publications</a> &middot;
+        <a href="https://github.com/preetb1199/cost-efficient-llm-orchestration">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    cost-efficient-llm-orchestration v1.1.0 &middot; MIT License (Reconstructed Software) &middot;
+    <a href="https://github.com/preetb1199/cost-efficient-llm-orchestration">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('xSlider');
+      function update() {
+        const x = parseInt(slider.value, 10);
+        const alpha = Math.pow(10, -x);
+        const llr = Math.log((1 - alpha) / alpha);
+        document.getElementById('xVal').textContent = String(x);
+        document.getElementById('alphaVal').textContent = '10^-' + x;
+        document.getElementById('llrVal').textContent = llr.toFixed(2) + ' nats';
+        document.getElementById('q3Val').textContent = (llr / 1.6364).toFixed(2);
+        document.getElementById('q25Val').textContent = (llr / 0.9861).toFixed(2);
+        document.getElementById('qMistralVal').textContent = (llr / 0.5875).toFixed(2);
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
