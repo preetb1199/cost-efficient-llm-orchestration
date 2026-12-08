@@ -5,6 +5,18 @@
 [![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![arXiv Preprint](https://img.shields.io/badge/arXiv-2604.01086v3-b31b1b.svg)](https://arxiv.org/abs/2604.01086)
+[![Project Webpage](https://img.shields.io/badge/project%20webpage-live-3B6EA5.svg)](https://www.preet-baxi.com/cost-efficient-llm-orchestration/)
+
+<p align="center">
+  <a href="https://www.preet-baxi.com/cost-efficient-llm-orchestration/">Project Webpage</a> &middot;
+  <a href="docs/COST_ORCHESTRATION_RESEARCH_OVERVIEW.pdf">1-Page Research Overview (PDF)</a> &middot;
+  <a href="docs/methodology.md">Mathematical Foundations</a> &middot;
+  <a href="docs/reproduction_report.md">Reproduction Report</a> &middot;
+  <a href="#installation--quickstart">Quick Start</a>
+</p>
+
+![Cost-Efficient LLM Orchestration Architecture](docs/figures/fig01_architecture_pipeline.png)
+*([SVG](docs/figures/svg/fig01_architecture_pipeline.svg) · [PDF](docs/figures/pdf/fig01_architecture_pipeline.pdf)) · See also [CRN Jensen Gap & 2LLM Savings](docs/figures/fig05_crn_jensen_and_2llm_savings.png) and [2D Bellman Truncation & q-Sweep](docs/figures/fig06_bellman_truncation_and_q_sweep.png).*
 
 A reproducible Python/C99 numerical framework for **cost- and latency-efficient adaptive Large Language Model (LLM) orchestration** in binary classification using Bayesian sequential inference, moment-matched Gamma-mixture Monte Carlo simulation, Common Random Numbers (CRN) variance decomposition, and 1D/2D Bellman dynamic-programming benchmarks.
 
